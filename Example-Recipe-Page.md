@@ -6,22 +6,39 @@ T::LineBlock
     && All(Token).Count > 0
   T::EndOfLine
 
+
 T::Whitespace
   All(Token => T::SpaceSymbol || T::TabSymbol)
-    && All(Token).Count > 1
+    && All(Token).Count > 0
+
 
 T::Literal
   T::BoolLiteral
     || T::StringLiteral 
     || T::NumberLiteral
 
+
 T::StringLiteral
   T::StartQuoteSymbol
   All(Symbol) 
-    && All(Symbol).Count > 0
+    && All(Symbol).Count >= 0
   T::EndQuoteSymbol
 
+
 T::NumberLiteral
+  T::IntegerLiteral
+    || T::FloatLiteral
+
+
+T::IntegerLiteral
+  All(Token => T::NumberSymbol)
+    && All(Token).Count > 0
+
+T::FloatLiteral
+  T::IntegerLiteral
+  T::DecimalSymbol
+  T::IntegerLiteral
+  
 
 
 T::BodyBlock
